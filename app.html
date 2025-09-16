@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="container" class="flex-grid">
+        
+    </div>
+    <div style="text-align: center; margin-top: 20px;">
+        <input type="text" id="sizeInput" placeholder="Enter grid size (e.g., 16 for 16x16)">
+        <button id="resizeBtn">Resize Grid</button>
+    </div>
+</body>
+<script src ="etch-a-sketch.js">
+</script>
+<style>
+    .flex-grid {
+    display: flex;
+    flex-wrap: wrap;
+    /*gap: 10px; /* space between items */
+    width: 1600px; /* 16 items * 100px */
+    margin: 0 auto; /* centers the grid */
+    }
+    .grid-item {
+    /*flex: 0 0 100px; /* width of each item */
+    width: 100px;
+    height: 100px;
+    /* border: 1px solid #333; */
+    /* Other border options: */
+    /*border: 1px dashed #000000;*/      /* Dashed blue border */
+    border: 1px dotted #28a745;   /* Dotted green border */
+    /* border: 4px double #dc3545;   Double red border */
+    /* border: none;                 No border */
+    /* border-radius: 10px;          Rounded corners */
+    /* border-bottom: 2px solid #333; Only bottom border */
+    box-sizing: border-box;
+    background: #eee;
+    display: flex;
+    transition: background 0.2s ease;
+    align-items: center;
+    justify-content: center;
+
+   
+    
+    }
+
+</style>
+</html>
