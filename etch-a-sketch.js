@@ -1,18 +1,33 @@
 function applyListeners(div) {
+  let transitioningToColor = false;
+  let mouseIsOver = false;
+
   div.addEventListener('mouseover', function() {
+    mouseIsOver = true;
+    transitioningToColor = true;
     div.style.transition = "background 0.4s ease";
     div.style.backgroundColor = randomRGB();
   });
 
-  div.addEventListener('mouseout', function() {
-    // Wait for the transition to color to finish
-    div.addEventListener('transitionend', function handler(e) {
-      if (e.propertyName === "background-color") {
+  div.addEventListener('transitionend', function(e) {
+    if (e.propertyName === "background-color") {
+      transitioningToColor = false;
+      // If the mouse is not over the div when the color transition ends, start transition back to white
+      if (!mouseIsOver) {
         div.style.transition = "background 4s ease";
-        div.style.backgroundColor = ""; // returns to default
-        div.removeEventListener('transitionend', handler);
+        div.style.backgroundColor = "";
       }
-    });
+    }
+  });
+
+  div.addEventListener('mouseout', function() {
+    mouseIsOver = false;
+    // If transition to color is done, start transition back to white immediately
+    if (!transitioningToColor) {
+      div.style.transition = "background 4s ease";
+      div.style.backgroundColor = "";
+    }
+    // Otherwise, do nothing; transitionend handler will handle it
   });
 }
 
